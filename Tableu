@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+int main() {
+    int n, i, j, estPremier;
+
+    // Demander à l'utilisateur d'entrer un nombre
+    printf("Entrez un nombre : ");
+    scanf("%d", &n);
+
+    printf("Les nombres premiers inferieurs a %d sont :\n", n);
+
+    // Parcourir tous les nombres de 2 jusqu'à n-1
+    for (i = 2; i < n; i++) {
+        estPremier = 1;  // On suppose que le nombre est premier
+
+        // Vérifier si i est premier
+        for (j = 2; j <= i / 2; j++) {
+            if (i % j == 0) { 
+                estPremier = 0;  
+                break;
+            }
+        }
+
+        // Si le nombre est premier, on l'affiche
+        if (estPremier == 1) {
+            printf("%d ", i);
+        }
+    }
+
+    return 0;
+}
